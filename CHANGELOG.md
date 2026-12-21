@@ -3,6 +3,11 @@
 
 --------------------
 
+## Version 1.0.5
+21-12-2026
+### Changes
+* Re-insert require-dev dependency and implement interface method
+
 ## Version 1.0.4
 21-12-2026
 ### Changes

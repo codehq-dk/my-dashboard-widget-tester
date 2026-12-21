@@ -32,7 +32,7 @@ class AssetsImporter
         $this->css_name = null;
         $this->js_name = null;
 
-        $project_root = $this->project_path->getProjectPath();//InstalledVersions::getRootPackage()['install_path'];
+        $project_root = $this->project_path->getProjectPath();
         if ($this->local_asset) {
             $manifest = $this->readManifest($project_root . '/manifest.json');
             [$this->css_name, $this->js_name] = $this->getCssAndJsNames($manifest);
@@ -41,24 +41,33 @@ class AssetsImporter
 
         $package_path = $this->getWidgetPackagePath($project_root);
         $source_assets_path = $this->getSourceAssetsPath($package_path);
-        $destination_path = $project_root . '/public/assets/widgets/' . $this->getWidgetTypeId();
-        $manifest = $this->readManifest($package_path . '/manifest.json');
+        $widget_type_id = $this->getWidgetTypeId();
+        $source_widget_assets_path = $this->getWidgetAssetsPath($source_assets_path, $widget_type_id);
+        $destination_path = $project_root . '/public/assets/widgets/' . $widget_type_id;
+        $manifest = $this->readManifest($package_path . '/public/assets/manifest.json');
         [$css_name, $js_name] = $this->getCssAndJsNames($manifest);
 
         if (!is_dir($destination_path) && !mkdir($destination_path, 0777, true) && !is_dir($destination_path)) {
             throw new \RuntimeException(sprintf('Unable to create widget asset directory: %s', $destination_path));
         }
 
-        if (!copy($package_path . '/manifest.json', $destination_path . '/manifest.json')) {
-            throw new \RuntimeException(sprintf('Unable to copy widget asset manifest: %s', $package_path . '/manifest.json'));
+        $manifest = $this->copyManifestAssets($manifest, $source_assets_path, $destination_path, $widget_type_id);
+        $manifest_path = $destination_path . '/manifest.json';
+        $manifest_contents = json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        if (file_put_contents($manifest_path, $manifest_contents) === false) {
+            throw new \RuntimeException(sprintf('Unable to write widget asset manifest: %s', $manifest_path));
         }
 
-        $this->copyManifestAssets($manifest, $source_assets_path, $destination_path);
-        $this->copyAssetDirectory($source_assets_path, $destination_path, 'images', 'image');
-        $this->copyAssetDirectory($source_assets_path, $destination_path, 'icon', 'icon');
+        $this->copyAssetDirectory($source_widget_assets_path, $destination_path, 'images', 'image');
+        $this->copyAssetDirectory($source_widget_assets_path, $destination_path, 'icon', 'icon');
 
-        $this->css_name = $css_name;
-        $this->js_name = $js_name;
+        $widget_asset_prefix = 'widgets/' . $widget_type_id . '/';
+        $this->css_name = str_starts_with($css_name, $widget_asset_prefix)
+            ? substr($css_name, strlen($widget_asset_prefix))
+            : $css_name;
+        $this->js_name = str_starts_with($js_name, $widget_asset_prefix)
+            ? substr($js_name, strlen($widget_asset_prefix))
+            : $js_name;
     }
 
     private function getWidgetTypeId(): string
@@ -115,7 +124,7 @@ class AssetsImporter
 
     private function getSourceAssetsPath(string $package_path): string
     {
-        $source_assets_path = realpath($package_path . '/public/assets/widgets/' . $this->getWidgetTypeId());
+        $source_assets_path = realpath($package_path . '/public/assets');
         if ($source_assets_path === false) {
             throw new \RuntimeException(sprintf('Widget public assets directory not found: %s/public/assets', $package_path));
         }
@@ -123,8 +132,51 @@ class AssetsImporter
         return $source_assets_path;
     }
 
+    private function getWidgetAssetsPath(string $source_assets_path, string $widget_type_id): string
+    {
+        $widget_assets_path = realpath($source_assets_path . '/widgets/' . $widget_type_id);
+        if ($widget_assets_path === false
+            || !str_starts_with($widget_assets_path, $source_assets_path . DIRECTORY_SEPARATOR)) {
+            throw new \RuntimeException(sprintf('Widget public assets directory not found: %s/widgets/%s', $source_assets_path, $widget_type_id));
+        }
+
+        return $widget_assets_path;
+    }
+
     private function getCssAndJsNames(array $manifest): array
     {
+        $expected_entry_name = $this->normalizeAssetName($this->getWidgetTypeId() . '-widget');
+        $vite_entry = null;
+        foreach ($manifest as $key => $entry) {
+            if (!is_array($entry) || empty($entry['isEntry'])) {
+                continue;
+            }
+
+            $entry_name = $entry['name']
+                ?? pathinfo($entry['src'] ?? (string) $key, PATHINFO_FILENAME);
+            if ($this->normalizeAssetName($entry_name) === $expected_entry_name) {
+                if ($vite_entry !== null) {
+                    throw new \RuntimeException('Widget asset manifest contains more than one matching entry.');
+                }
+                $vite_entry = $entry;
+            }
+        }
+
+        if ($vite_entry !== null) {
+            $js_name = $vite_entry['file'] ?? null;
+            $css_names = $vite_entry['css'] ?? [];
+            $this->validateManifestAssetPath($js_name);
+            if (!is_array($css_names) || $css_names === []) {
+                throw new \RuntimeException('Widget asset manifest entry must contain at least one CSS file.');
+            }
+            foreach ($css_names as $css_name) {
+                $this->validateManifestAssetPath($css_name);
+            }
+
+            return [$css_names[0], $js_name];
+        }
+
+        // Keep support for the legacy flat manifest used by older local builds.
         $css_name = null;
         $js_name = null;
         foreach ($manifest as $asset_path) {
@@ -151,6 +203,11 @@ class AssetsImporter
         return [$css_name, $js_name];
     }
 
+    private function normalizeAssetName(string $name): string
+    {
+        return strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $name));
+    }
+
     private function validateManifestAssetPath(mixed $asset_path): void
     {
         if (!is_string($asset_path) || $asset_path === '' || str_starts_with($asset_path, '/')
@@ -160,25 +217,74 @@ class AssetsImporter
         }
     }
 
-    private function copyManifestAssets(array $manifest, string $source_assets_path, string $destination_path): void
+    private function copyManifestAssets(
+        array $manifest,
+        string $source_assets_path,
+        string $destination_path,
+        string $widget_type_id
+    ): array
     {
-        foreach ($manifest as $asset_path) {
-            $source_path = realpath($source_assets_path . '/' . $asset_path);
-            if ($source_path === false || !str_starts_with($source_path, $source_assets_path . DIRECTORY_SEPARATOR)
-                || !is_file($source_path)) {
-                throw new \RuntimeException(sprintf('Widget asset file not found or outside public/assets: %s', $asset_path));
+        foreach ($manifest as &$entry) {
+            if (!is_array($entry)) {
+                throw new \RuntimeException('Widget asset manifest contains an invalid entry.');
             }
 
-            $target_path = $destination_path . '/' . $asset_path;
-            $target_directory = dirname($target_path);
-            if (!is_dir($target_directory) && !mkdir($target_directory, 0777, true) && !is_dir($target_directory)) {
-                throw new \RuntimeException(sprintf('Unable to create widget asset directory: %s', $target_directory));
-            }
+            foreach (['file', 'css', 'assets'] as $asset_field) {
+                if (!array_key_exists($asset_field, $entry)) {
+                    continue;
+                }
 
-            if (!copy($source_path, $target_path)) {
-                throw new \RuntimeException(sprintf('Unable to copy widget asset: %s', $asset_path));
+                if ($asset_field === 'file') {
+                    $entry[$asset_field] = $this->copyManifestAsset(
+                        $entry[$asset_field], $source_assets_path, $destination_path, $widget_type_id
+                    );
+                    continue;
+                }
+
+                if (!is_array($entry[$asset_field])) {
+                    throw new \RuntimeException(sprintf('Widget asset manifest field "%s" must be an array.', $asset_field));
+                }
+                foreach ($entry[$asset_field] as &$asset_path) {
+                    $asset_path = $this->copyManifestAsset(
+                        $asset_path, $source_assets_path, $destination_path, $widget_type_id
+                    );
+                }
+                unset($asset_path);
             }
         }
+        unset($entry);
+
+        return $manifest;
+    }
+
+    private function copyManifestAsset(
+        mixed $asset_path,
+        string $source_assets_path,
+        string $destination_path,
+        string $widget_type_id
+    ): string {
+        $this->validateManifestAssetPath($asset_path);
+        $source_path = realpath($source_assets_path . '/' . $asset_path);
+        if ($source_path === false || !str_starts_with($source_path, $source_assets_path . DIRECTORY_SEPARATOR)
+            || !is_file($source_path)) {
+            throw new \RuntimeException(sprintf('Widget asset file not found or outside public/assets: %s', $asset_path));
+        }
+
+        $widget_asset_prefix = 'widgets/' . $widget_type_id . '/';
+        $relative_asset_path = str_starts_with($asset_path, $widget_asset_prefix)
+            ? substr($asset_path, strlen($widget_asset_prefix))
+            : $asset_path;
+        $target_path = $destination_path . '/' . $relative_asset_path;
+        $target_directory = dirname($target_path);
+        if (!is_dir($target_directory) && !mkdir($target_directory, 0777, true) && !is_dir($target_directory)) {
+            throw new \RuntimeException(sprintf('Unable to create widget asset directory: %s', $target_directory));
+        }
+
+        if (!copy($source_path, $target_path)) {
+            throw new \RuntimeException(sprintf('Unable to copy widget asset: %s', $asset_path));
+        }
+
+        return $relative_asset_path;
     }
 
     private function copyAssetDirectory(

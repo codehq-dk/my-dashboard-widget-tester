@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6966f88f9e04ccd18abe1152463615ff",
+    "content-hash": "968b3adfa83308220741eb4dd83389ef",
     "packages": [
         {
             "name": "codehq-dk/my-dashboard-interfaces",
@@ -955,7 +955,51 @@
             "time": "2023-06-16T15:05:09+00:00"
         }
     ],
-    "packages-dev": [],
+    "packages-dev": [
+        {
+            "name": "codehq-dk/my-dashboard-blackboard-widget",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/codehq-dk/my-dashboard-blackboard-widget.git",
+                "reference": "8a51e1a01a3a392d3f40e8ef57948d88a67a60bd"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/codehq-dk/my-dashboard-blackboard-widget/zipball/8a51e1a01a3a392d3f40e8ef57948d88a67a60bd",
+                "reference": "8a51e1a01a3a392d3f40e8ef57948d88a67a60bd",
+                "shasum": ""
+            },
+            "require": {
+                "codehq-dk/my-dashboard-interfaces": "^2.0"
+            },
+            "require-dev": {
+                "codehq-dk/my-dashboard-widget-tester": "^1.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "CodeHqDk\\MyDashboard\\Widget\\BlackboardWidget\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Jesper Østergaard Jensen",
+                    "email": "jesper@onlinelife.dk"
+                }
+            ],
+            "description": "Blackboard widget to be used in the CodeHq-dk Mydashboard project",
+            "support": {
+                "issues": "https://github.com/codehq-dk/my-dashboard-blackboard-widget/issues",
+                "source": "https://github.com/codehq-dk/my-dashboard-blackboard-widget/tree/2.0.0"
+            },
+            "time": "2026-12-21T13:01:37+00:00"
+        }
+    ],
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {},

@@ -22,5 +22,8 @@
         "league/route": "^6.0",
         "laminas/laminas-httphandlerrunner": "^2.10",
         "logifire/nano-template": "^0.2.0"
+    },
+    "require-dev": {
+        "codehq-dk/my-dashboard-blackboard-widget": "^2.0"
     }
 }

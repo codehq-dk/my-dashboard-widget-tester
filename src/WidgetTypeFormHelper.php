@@ -9,6 +9,8 @@ use CodeHqDk\MyDashboard\WidgetTester\SaveSettings\SaveSettingsProvider;
 
 class WidgetTypeFormHelper implements WidgetTypeFormHelperInterface
 {
+    private string $referrer;
+
     public function __construct(private WidgetProvider $widgetProvider, private readonly ProjectPaths $project_paths)
     {
     }
@@ -60,5 +62,10 @@ class WidgetTypeFormHelper implements WidgetTypeFormHelperInterface
     public function getWidgetFormPostUrl(): string
     {
         return SaveSettingsProvider::SAVE_WIDGET_SETTINGS_URL;
+    }
+
+    public function setReferrer(string $referrer): void
+    {
+        $this->referrer = $referrer;
     }
 }
