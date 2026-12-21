@@ -4,7 +4,6 @@ namespace CodeHqDk\MyDashboard\WidgetTester\Assets;
 
 use CodeHqDk\MyDashboard\Interfaces\WidgetProvider;
 use CodeHqDk\MyDashboard\WidgetTester\ProjectPaths;
-use Composer\InstalledVersions;
 
 class AssetsImporter
 {

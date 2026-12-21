@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "aed98259914ffa3cbdd368297b0c3956",
+    "content-hash": "6966f88f9e04ccd18abe1152463615ff",
     "packages": [
         {
             "name": "codehq-dk/my-dashboard-interfaces",
-            "version": "1.0.2",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/codehq-dk/my-dashboard-interfaces.git",
-                "reference": "77efb6ae3c5532e2d965a3e32ecaf1aaf0e9f413"
+                "reference": "a9b84ab03f95bb21dadf7a99630b24e28fead6f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/codehq-dk/my-dashboard-interfaces/zipball/77efb6ae3c5532e2d965a3e32ecaf1aaf0e9f413",
-                "reference": "77efb6ae3c5532e2d965a3e32ecaf1aaf0e9f413",
+                "url": "https://api.github.com/repos/codehq-dk/my-dashboard-interfaces/zipball/a9b84ab03f95bb21dadf7a99630b24e28fead6f3",
+                "reference": "a9b84ab03f95bb21dadf7a99630b24e28fead6f3",
                 "shasum": ""
             },
             "require": {
@@ -41,9 +41,9 @@
             "description": "Mydashboard interface package to be used when building a new widget",
             "support": {
                 "issues": "https://github.com/codehq-dk/my-dashboard-interfaces/issues",
-                "source": "https://github.com/codehq-dk/my-dashboard-interfaces/tree/1.0.2"
+                "source": "https://github.com/codehq-dk/my-dashboard-interfaces/tree/2.0.0"
             },
-            "time": "2026-11-05T18:26:54+00:00"
+            "time": "2026-12-21T12:20:00+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -384,23 +384,23 @@
         },
         {
             "name": "nikic/fast-route",
-            "version": "1.3.1",
+            "version": "1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/FastRoute.git",
-                "reference": "7476684f39bb9124b3be69ed3d84b66723920298"
+                "reference": "e3febd71f3b51ff318f696a37d96e82ce6eaa8de"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/FastRoute/zipball/7476684f39bb9124b3be69ed3d84b66723920298",
-                "reference": "7476684f39bb9124b3be69ed3d84b66723920298",
+                "url": "https://api.github.com/repos/nikic/FastRoute/zipball/e3febd71f3b51ff318f696a37d96e82ce6eaa8de",
+                "reference": "e3febd71f3b51ff318f696a37d96e82ce6eaa8de",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.4.0"
+                "php": ">=7.3"
             },
             "require-dev": {
-                "phpunit/phpunit": "^4.8.35|~5.7"
+                "phpunit/phpunit": "^9.6"
             },
             "type": "library",
             "autoload": {
@@ -428,22 +428,22 @@
             ],
             "support": {
                 "issues": "https://github.com/nikic/FastRoute/issues",
-                "source": "https://github.com/nikic/FastRoute/tree/1.3.1"
+                "source": "https://github.com/nikic/FastRoute/tree/1.4.0"
             },
-            "time": "2026-07-09T19:38:47+00:00"
+            "time": "2026-12-03T21:49:35+00:00"
         },
         {
             "name": "nyholm/psr7",
-            "version": "1.8.2",
+            "version": "1.8.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Nyholm/psr7.git",
-                "reference": "a71f2b11690f4b24d099d6b16690a90ae14fc6f3"
+                "reference": "26c1581611614447a5ff753a450390a23f3e323e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Nyholm/psr7/zipball/a71f2b11690f4b24d099d6b16690a90ae14fc6f3",
-                "reference": "a71f2b11690f4b24d099d6b16690a90ae14fc6f3",
+                "url": "https://api.github.com/repos/Nyholm/psr7/zipball/26c1581611614447a5ff753a450390a23f3e323e",
+                "reference": "26c1581611614447a5ff753a450390a23f3e323e",
                 "shasum": ""
             },
             "require": {
@@ -496,7 +496,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Nyholm/psr7/issues",
-                "source": "https://github.com/Nyholm/psr7/tree/1.8.2"
+                "source": "https://github.com/Nyholm/psr7/tree/1.8.3"
             },
             "funding": [
                 {
@@ -508,7 +508,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-09-09T07:06:30+00:00"
+            "time": "2026-11-26T08:19:16+00:00"
         },
         {
             "name": "nyholm/psr7-server",
@@ -955,51 +955,7 @@
             "time": "2023-06-16T15:05:09+00:00"
         }
     ],
-    "packages-dev": [
-        {
-            "name": "codehq-dk/my-dashboard-blackboard-widget",
-            "version": "1.0.5",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/codehq-dk/my-dashboard-blackboard-widget.git",
-                "reference": "2ea791027303160b9344d8a22b4749ffe88eaa22"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/codehq-dk/my-dashboard-blackboard-widget/zipball/2ea791027303160b9344d8a22b4749ffe88eaa22",
-                "reference": "2ea791027303160b9344d8a22b4749ffe88eaa22",
-                "shasum": ""
-            },
-            "require": {
-                "codehq-dk/my-dashboard-interfaces": "^1.0"
-            },
-            "require-dev": {
-                "codehq-dk/my-dashboard-widget-tester": "^1.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "CodeHqDk\\MyDashboard\\Widget\\BlackboardWidget\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jesper Østergaard Jensen",
-                    "email": "jesper@onlinelife.dk"
-                }
-            ],
-            "description": "Blackboard widget to be used in the CodeHq-dk Mydashboard project",
-            "support": {
-                "issues": "https://github.com/codehq-dk/my-dashboard-blackboard-widget/issues",
-                "source": "https://github.com/codehq-dk/my-dashboard-blackboard-widget/tree/1.0.5"
-            },
-            "time": "2026-11-11T21:25:16+00:00"
-        }
-    ],
+    "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {},
