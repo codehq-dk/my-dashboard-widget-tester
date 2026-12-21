@@ -7,8 +7,11 @@ use CodeHqDk\MyDashboard\WidgetTester\ProjectPaths;
 
 class AssetsImporter
 {
+    private const string MANIFEST_PATH_AND_FILENAME = '/public/assets/manifest.json';
+
     private ?string $css_name = null;
     private ?string $js_name = null;
+
 
     public function __construct(
         private WidgetProvider $widget_provider,
@@ -34,7 +37,7 @@ class AssetsImporter
 
         $project_root = $this->project_path->getProjectPath();
         if ($this->local_asset) {
-            $manifest = $this->readManifest($project_root . '/manifest.json');
+            $manifest = $this->readManifest($project_root . self::MANIFEST_PATH_AND_FILENAME);
             [$this->css_name, $this->js_name] = $this->getCssAndJsNames($manifest);
             return;
         }
@@ -44,7 +47,7 @@ class AssetsImporter
         $widget_type_id = $this->getWidgetTypeId();
         $source_widget_assets_path = $this->getWidgetAssetsPath($source_assets_path, $widget_type_id);
         $destination_path = $project_root . '/public/assets/widgets/' . $widget_type_id;
-        $manifest = $this->readManifest($package_path . '/public/assets/manifest.json');
+        $manifest = $this->readManifest($package_path . self::MANIFEST_PATH_AND_FILENAME);
         [$css_name, $js_name] = $this->getCssAndJsNames($manifest);
 
         if (!is_dir($destination_path) && !mkdir($destination_path, 0777, true) && !is_dir($destination_path)) {

@@ -12,22 +12,22 @@ use CodeHqDk\MyDashboard\WidgetTester\ShowTestWidget\ShowTestWidgetProvider;
 <!DOCTYPE html>
 <html lang="da" class="pico">
     <head>
-        <title>Kontroltårnet widget tester</title></head>
+        <title>MyDashboard Widget tester</title></head>
     <body>
-        <h1>Kontroltårnet widget tester</h1>
+        <h1>MyDashboard widget tester</h1>
         <hr>
         <img    src="/assets/widgets/<?= $view->getWidgetType()::getTypeId() ?>/icon/<?= $view->getWidgetType()->getIcon() ?>"
                 alt="Widget type ikon"
-                width="50"
-                height="50">
+                width="500"
+                height="500">
         <p>Widget type id: <strong><?= $view->getWidgetType()::getTypeId() ?></strong></p>
-        <p>Widget navn: <strong><?= $view->getWidgetType()->getName() ?></strong></p>
-        <p>Widget beskrivelse: <strong><?= $view->getWidgetType()->getDescription() ?></strong></p>
+        <p>Widget name: <strong><?= $view->getWidgetType()->getName() ?></strong></p>
+        <p>Widget Description: <strong><?= $view->getWidgetType()->getDescription() ?></strong></p>
 
-        <h2>Vis widget</h2>
-        <a href="<?= ShowTestWidgetProvider::SHOW_TEST_WIDGET ?>">Klik her</a>
-        <h2>Vis widget indstillinger</h2>
-        <a href="<?= ShowSettingsFormProvider::SHOW_TEST_WIDGET_FORM ?>">Klik her</a>
+        <h2>Show widget</h2>
+        <a href="<?= ShowTestWidgetProvider::SHOW_TEST_WIDGET ?>">Click here</a>
+        <h2>Edit widget settings</h2>
+        <a href="<?= ShowSettingsFormProvider::SHOW_TEST_WIDGET_FORM ?>">Click here</a>
     </body>
 </html>
 
