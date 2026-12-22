@@ -28,6 +28,9 @@ use CodeHqDk\MyDashboard\WidgetTester\ShowTestWidget\ShowTestWidgetProvider;
         <a href="<?= ShowTestWidgetProvider::SHOW_TEST_WIDGET ?>">Click here</a>
         <h2>Edit widget settings</h2>
         <a href="<?= ShowSettingsFormProvider::SHOW_TEST_WIDGET_FORM ?>">Click here</a>
+        <hr>
+        <h1>Promotion html</h1>
+        <?= $view->getWidgetType()->getPromotionHtml() ?>
     </body>
 </html>
 

@@ -15,15 +15,12 @@
         }
     ],
     "require": {
-        "codehq-dk/my-dashboard-interfaces": "^2.0",
+        "codehq-dk/my-dashboard-interfaces": "3.0",
         "nyholm/psr7": "^1.8",
         "nyholm/psr7-server": "^1.1",
         "slince/di": "^3.0",
         "league/route": "^6.0",
         "laminas/laminas-httphandlerrunner": "^2.10",
         "logifire/nano-template": "^0.2.0"
-    },
-    "require-dev": {
-        "codehq-dk/my-dashboard-blackboard-widget": "^2.0"
     }
 }
