@@ -3,6 +3,11 @@
 
 --------------------
 
+## Version 1.0.9
+22-12-2026
+### Changes
+* Re-insert require-dev dependency
+
 ## Version 1.0.8
 22-12-2026
 ### Changes
