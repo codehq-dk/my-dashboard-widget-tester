@@ -75,8 +75,14 @@ class ShowWidgetController
     {
         $widget_type_text = $this->widget_type_super_registry->getWidgetTypeId();
 
-        $css_file = '/assets/widgets/' . $widget_type_text . '/' . $this->assets_importer->getCssName();
-        $js_file = '/assets/widgets/' . $widget_type_text . '/' . $this->assets_importer->getJsName();
+        if ($this->assets_importer->isLocalAssets() === true) {
+            $css_file = '/assets/' . $this->assets_importer->getCssName();
+            $js_file = '/assets/' . $this->assets_importer->getJsName();
+
+        } else {
+            $css_file = '/assets/widgets/' . $widget_type_text . '/' . $this->assets_importer->getCssName();
+            $js_file = '/assets/widgets/' . $widget_type_text . '/' . $this->assets_importer->getJsName();
+        }
 
         return '<!DOCTYPE html>
 <html lang="en">

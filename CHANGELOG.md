@@ -3,7 +3,13 @@
 
 --------------------
 
-## Version 1.0.5
+## Version 1.0.7
+22-12-2026
+### Changes
+* Adjust assets handling
+* Removed webpack leftover generated files
+
+## Version 1.0.6 + 1.0.5 
 21-12-2026
 ### Changes
 * Re-insert require-dev dependency and implement interface method

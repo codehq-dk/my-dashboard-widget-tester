@@ -353,4 +353,9 @@ class AssetsImporter
             }
         }
     }
+
+    public function isLocalAssets(): bool
+    {
+        return $this->local_asset;
+    }
 }
