@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6288405aa4ae220001935381ec725671",
+    "content-hash": "68635daf66edde8acad893cbf75cde10",
     "packages": [
         {
             "name": "codehq-dk/my-dashboard-interfaces",
-            "version": "3.0.0",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/codehq-dk/my-dashboard-interfaces.git",
-                "reference": "84bf80763188c5f354921d88c6ef32a08ebe3e27"
+                "reference": "349331e48bfdd70702f9d61ad5711e6fab81234a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/codehq-dk/my-dashboard-interfaces/zipball/84bf80763188c5f354921d88c6ef32a08ebe3e27",
-                "reference": "84bf80763188c5f354921d88c6ef32a08ebe3e27",
+                "url": "https://api.github.com/repos/codehq-dk/my-dashboard-interfaces/zipball/349331e48bfdd70702f9d61ad5711e6fab81234a",
+                "reference": "349331e48bfdd70702f9d61ad5711e6fab81234a",
                 "shasum": ""
             },
             "require": {
@@ -41,10 +41,10 @@
             "description": "Mydashboard interface package to be used when building a new widget",
             "support": {
                 "issues": "https://github.com/codehq-dk/my-dashboard-interfaces/issues",
-                "source": "https://github.com/codehq-dk/my-dashboard-interfaces/tree/3.0.0"
+                "source": "https://github.com/codehq-dk/my-dashboard-interfaces/tree/4.0.0"
             },
-            "time": "2026-12-22T07:02:51+00:00",
-            "published-time": "2026-12-22T07:03:50+00:00"
+            "time": "2026-12-30T23:07:13+00:00",
+            "published-time": "2026-12-30T23:08:49+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -971,52 +971,7 @@
             "published-time": "2023-06-16T15:22:16+00:00"
         }
     ],
-    "packages-dev": [
-        {
-            "name": "codehq-dk/my-dashboard-blackboard-widget",
-            "version": "2.0.3",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/codehq-dk/my-dashboard-blackboard-widget.git",
-                "reference": "d127ed4ea5fab938be0c6e07a860888165d2ff23"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/codehq-dk/my-dashboard-blackboard-widget/zipball/d127ed4ea5fab938be0c6e07a860888165d2ff23",
-                "reference": "d127ed4ea5fab938be0c6e07a860888165d2ff23",
-                "shasum": ""
-            },
-            "require": {
-                "codehq-dk/my-dashboard-interfaces": "^3.0"
-            },
-            "require-dev": {
-                "codehq-dk/my-dashboard-widget-tester": "^1.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "CodeHqDk\\MyDashboard\\Widget\\BlackboardWidget\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jesper Østergaard Jensen",
-                    "email": "jesper@onlinelife.dk"
-                }
-            ],
-            "description": "Blackboard widget to be used in the CodeHq-dk Mydashboard project",
-            "support": {
-                "issues": "https://github.com/codehq-dk/my-dashboard-blackboard-widget/issues",
-                "source": "https://github.com/codehq-dk/my-dashboard-blackboard-widget/tree/2.0.3"
-            },
-            "time": "2026-12-22T07:25:38+00:00",
-            "published-time": "2026-12-22T07:26:37+00:00"
-        }
-    ],
+    "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {},

@@ -3,6 +3,7 @@
 namespace CodeHqDk\MyDashboard\WidgetTester;
 
 use CodeHqDk\MyDashboard\Interfaces\WidgetProvider;
+use CodeHqDk\MyDashboard\Interfaces\WidgetType;
 use CodeHqDk\MyDashboard\Interfaces\WidgetTypeFormHelperInterface;
 use CodeHqDk\MyDashboard\Interfaces\WidgetTypeSettings;
 use CodeHqDk\MyDashboard\WidgetTester\SaveSettings\SaveSettingsProvider;
@@ -35,7 +36,7 @@ class WidgetTypeFormHelper implements WidgetTypeFormHelperInterface
     public function getSetupPageHead(): string
     {
         // TODO: Implement getSetupPageHead() method.
-        return '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.conditional.slate.min.css" />';
+        return '<link rel="stylesheet" href="/assets/css/bulma-theme.BqqzLGuu.css" />';
     }
 
     public function getDesignHeader(): string
@@ -67,5 +68,10 @@ class WidgetTypeFormHelper implements WidgetTypeFormHelperInterface
     public function setReferrer(string $referrer): void
     {
         $this->referrer = $referrer;
+    }
+
+    public function getWidgetTypeIconUrl(WidgetType $widget_type): string
+    {
+       return '/assets/widgets/' . $widget_type::getTypeId() . "/icon/" . $widget_type->getIcon();
     }
 }
