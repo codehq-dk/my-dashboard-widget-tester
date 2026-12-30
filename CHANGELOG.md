@@ -3,6 +3,11 @@
 
 --------------------
 
+## Version 1.0.10
+31-12-2026
+### Changes
+* Update to interfaces version 4
+
 ## Version 1.0.9
 22-12-2026
 ### Changes
