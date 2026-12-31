@@ -36,7 +36,7 @@ class WidgetTypeFormHelper implements WidgetTypeFormHelperInterface
     public function getSetupPageHead(): string
     {
         // TODO: Implement getSetupPageHead() method.
-        return '<link rel="stylesheet" href="/assets/css/bulma-theme.BqqzLGuu.css" />';
+        return '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" />';
     }
 
     public function getDesignHeader(): string

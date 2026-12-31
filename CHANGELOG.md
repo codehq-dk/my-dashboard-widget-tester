@@ -3,6 +3,11 @@
 
 --------------------
 
+## Version 1.0.11
+31-12-2026
+### Changes
+* Insert Bulma Css CDN link
+
 ## Version 1.0.10
 31-12-2026
 ### Changes
